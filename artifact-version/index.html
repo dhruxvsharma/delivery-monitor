@@ -1,0 +1,186 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dem{--dem-blue:#1d5bc4;--dem-blue-soft:#8fb0dd;--dem-red:#d9392b;--dem-red-soft:#f09a84;--dem-neutral:#cfd6e0;--dem-gap:var(--cds-gap-md);display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.dem *{box-sizing:border-box}
+.dem-eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);margin:0}
+.dem-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 10px}
+.dem-lede{font-size:var(--cds-font-size-heading);line-height:1.45;margin:0;max-width:72ch;color:var(--color-fg)}
+.dem-lede b{font-variant-numeric:tabular-nums}
+.dem-bad{color:var(--dem-red)}.dem-good{color:var(--dem-blue)}
+.dem-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;position:sticky;top:0;z-index:5;background:var(--color-bg);padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line)}
+.dem-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:12px;background:var(--color-panel);border:1px solid var(--color-border-line)}
+.dem-seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);transition:background .2s,color .2s}
+.dem-seg button:hover{color:var(--color-fg)}
+.dem-seg button[aria-pressed="true"]{background:var(--dem-blue);color:#fff}
+.dem-seg button:focus-visible{outline:2px solid var(--dem-blue);outline-offset:2px}
+.dem-reset{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);border:1px solid var(--color-border-line)}
+.dem-reset:hover{color:var(--color-fg)}
+.dem-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.dem-chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--dem-blue) 12%,transparent);color:var(--dem-blue);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.dem-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--dem-gap)}
+.dem-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0;position:relative}
+.dem-kpi{display:flex;flex-direction:column;gap:6px}
+.dem-kpi h3{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.dem-kpi .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dem-kpi .s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+.dem-kpi .d{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.dem-spark{height:34px;margin-top:2px}
+.dem-row{display:grid;gap:var(--dem-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.dem-row.wide-left{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media (max-width:900px){.dem-row.wide-left{grid-template-columns:1fr}}
+.dem-card h2{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);letter-spacing:-.01em}
+.dem-card .sub{margin:4px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45}
+.dem-chart{position:relative;margin-top:var(--cds-gap-md);min-height:300px}
+.dem-chart.tall{min-height:360px}
+#trend .dem-chart{min-height:560px}
+.dem-chart svg{display:block;width:100%;overflow:visible}
+.dem-chart text{font-family:var(--font-anthropic-sans)}
+.dem-chart .tick text,.dem-chart .lab{fill:var(--cds-text-secondary);font-size:11px}
+.dem-chart .tick line,.dem-chart .grid line{stroke:var(--cds-chart-grid)}
+.dem-chart .domain{stroke:var(--cds-chart-axis)}
+.dem-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dem-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dem-legend i.line{height:2px;border-radius:1px;width:14px;vertical-align:3px}
+.dem-tip{position:absolute;pointer-events:none;z-index:4;min-width:150px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.45;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.dem-tip.on{opacity:1;transform:none}
+.dem-tip .t{color:var(--cds-text-secondary);font-size:11px}
+.dem-tip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.dem-tip .r b{font-weight:600}
+.dem-tip .k{display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;border-radius:1px}
+.dem-toggle{display:inline-flex;gap:2px;padding:2px;border-radius:9px;border:1px solid var(--color-border-line);margin-top:var(--cds-gap-sm)}
+.dem-toggle button{all:unset;cursor:pointer;padding:4px 10px;border-radius:7px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.dem-toggle button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.dem-actions{display:grid;gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+.dem-act{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--dem-red) 7%,transparent)}
+.dem-act .n{width:24px;height:24px;border-radius:50%;background:var(--dem-red);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.dem-act h4{margin:0 0 2px;font-size:var(--cds-font-size-body);font-weight:600}
+.dem-act p{margin:0;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg)}
+.dem-act b{font-variant-numeric:tabular-nums}
+.dem-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.dem-table-wrap{overflow-x:auto;margin-top:var(--cds-gap-sm)}
+.dem table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.dem th,.dem td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--color-border-line)}
+.dem th:first-child,.dem td:first-child,.dem th:nth-child(2),.dem td:nth-child(2){text-align:left}
+.dem details summary{cursor:pointer;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.dem-tile{cursor:pointer}
+.dem-tile rect{transition:stroke .15s}
+.dem-chart .clickable{cursor:pointer}
+@media print{.dem-filters{position:static}}
+</style>
+
+<div class="dem">
+  <header>
+    <p class="dem-eyebrow">Beyond the Delivery Date · Olist marketplace, Brazil · delivered orders with a review</p>
+    <h1 class="dem-title" id="title">Delivery Experience Monitor</h1>
+    <p class="dem-lede" id="takeaway">In <b data-draw="t-scope">—</b>, <b class="dem-bad" data-draw="t-late" data-source="kpi" data-field="late" data-row="0">—</b> of orders arrived after the promised date, yet they drew <b class="dem-bad" data-draw="t-low" data-source="kpi" data-field="lowShare" data-row="0">—</b> of all 1–2★ reviews. The average rating falls from <b class="dem-good" data-draw="t-on" data-source="kpi" data-field="avgOn" data-row="0">—</b> on time to <b class="dem-bad" data-draw="t-off" data-source="kpi" data-field="avgLate" data-row="0">—</b> late.</p>
+  </header>
+
+  <div class="dem-filters" id="filters">
+    <div class="dem-seg" role="group" aria-label="Region" id="region-filter">
+      <button type="button" data-region="" aria-pressed="true">All Brazil</button>
+      <button type="button" data-region="Northeast" aria-pressed="false">Northeast</button>
+      <button type="button" data-region="North" aria-pressed="false">North</button>
+      <button type="button" data-region="Centre-West" aria-pressed="false">Centre-West</button>
+      <button type="button" data-region="Southeast" aria-pressed="false">Southeast</button>
+      <button type="button" data-region="South" aria-pressed="false">South</button>
+    </div>
+    <select class="dash-select" id="period" aria-label="Period">
+      <option value="all">All time</option>
+      <option value="2017">2017</option>
+      <option value="2018">Jan–Aug 2018</option>
+      <option value="bf">Nov 2017 (Black Friday)</option>
+      <option value="peak18">Feb–Mar 2018 (peak)</option>
+      <option value="custom" hidden>Picked on the chart</option>
+    </select>
+    <select class="dash-select" data-draw="state-select" aria-label="State" data-source="byState"></select>
+    <select class="dash-select" data-draw="cat-select" aria-label="Product category" data-source="byCat"></select>
+    <button type="button" class="dem-reset" id="reset">Reset filters</button>
+  </div>
+  <div class="dem-chips" data-draw="chips"></div>
+
+  <section class="dem-kpis" id="kpis" data-fetchpriority="high">
+    <div class="dem-card dem-kpi" id="kpi-orders"><h3>Delivered orders</h3><div class="v" data-draw="k-orders" data-source="kpi" data-field="orders" data-row="0">—</div><div class="s">delivered orders with a review in this view</div></div>
+    <div class="dem-card dem-kpi" id="kpi-ontime"><h3>On-time delivery rate</h3><div class="v dem-good" data-draw="k-ontime" data-source="kpi" data-field="ontime" data-row="0">—</div><div class="s">delivered on or before the promised date</div></div>
+    <div class="dem-card dem-kpi" id="kpi-late"><h3>Late delivery rate</h3><div class="v" data-draw="k-late" data-source="kpi" data-field="late" data-row="0">—</div><div class="d" id="kpi-late-delta"><span data-draw="k-late-d" data-source="kpi" data-field="deltaLate" data-row="0">—</span> pts vs Brazil (<span data-draw="k-nat" data-source="kpi" data-field="natLate" data-row="0">—</span>)</div><div class="dem-spark" data-draw="k-spark" data-source="byMonth"></div></div>
+    <div class="dem-card dem-kpi" id="kpi-rating"><h3>Average rating</h3><div class="v" data-draw="k-avg" data-source="kpi" data-field="avg" data-row="0">—</div><div class="s">on time <b data-draw="t-on" data-source="kpi" data-field="avgOn" data-row="0">—</b> · late <b class="dem-bad" data-draw="t-off" data-source="kpi" data-field="avgLate" data-row="0">—</b></div></div>
+    <div class="dem-card dem-kpi" id="kpi-gap"><h3>Rating lost when late</h3><div class="v dem-bad" data-draw="k-gap" data-source="kpi" data-field="gap" data-row="0">—</div><div class="s">average drop between an on-time and a late order</div></div>
+    <div class="dem-card dem-kpi" id="kpi-low"><h3>1–2★ reviews from late orders</h3><div class="v dem-bad" data-draw="k-low" data-source="kpi" data-field="lowShare" data-row="0">—</div><div class="s">while late orders are only <b data-draw="t-late" data-source="kpi" data-field="late" data-row="0">—</b> of orders</div></div>
+  </section>
+
+  <div class="dem-row wide-left">
+    <section class="dem-card" id="cliff">
+      <h2>The cliff: ratings hold until the promised date, then fall</h2>
+      <p class="sub">Average rating by days delivered before or after the promised date. Shaded band = 95% confidence interval. Days with fewer than 30 orders in this view are hidden.</p>
+      <div class="dem-chart tall" data-draw="cliff" data-source="byDay"></div>
+      <div class="dem-legend"><span><i class="line" style="background:var(--dem-blue)"></i>On time or early</span><span><i class="line" style="background:var(--dem-red)"></i>Late</span><span><i style="background:color-mix(in srgb,var(--dem-red) 10%,transparent)"></i>Late zone</span></div>
+    </section>
+    <section class="dem-card" id="mix">
+      <h2>How the star mix shifts with delay</h2>
+      <p class="sub">Share of each star rating within each delay band.</p>
+      <div class="dem-chart tall" data-draw="mix" data-source="byBand"></div>
+      <div class="dem-legend"><span><i style="background:var(--dem-red)"></i>1★</span><span><i style="background:var(--dem-red-soft)"></i>2★</span><span><i style="background:var(--dem-neutral)"></i>3★</span><span><i style="background:var(--dem-blue-soft)"></i>4★</span><span><i style="background:var(--dem-blue)"></i>5★</span></div>
+    </section>
+  </div>
+
+  <div class="dem-row wide-left">
+    <section class="dem-card" id="trend">
+      <h2>When: late deliveries come in waves</h2>
+      <p class="sub">Monthly share of orders delivered late, and the average rating, by purchase month. Click a month to focus the whole dashboard on it.</p>
+      <div class="dem-chart tall" data-draw="trend" data-source="byMonth"></div>
+    </section>
+    <section class="dem-card" id="map">
+      <h2>Where: states by delivery performance</h2>
+      <p class="sub">Each tile is a state, placed roughly where it sits on the map. Click a state to filter.</p>
+      <div class="dem-toggle" role="group" aria-label="Map metric" id="map-metric">
+        <button type="button" data-metric="late" aria-pressed="true">% late</button>
+        <button type="button" data-metric="avg" aria-pressed="false">Avg rating</button>
+        <button type="button" data-metric="lateN" aria-pressed="false">Late orders</button>
+      </div>
+      <div class="dem-chart tall" data-draw="map" data-source="byState"></div>
+      <p class="dem-note">Dashed tiles have fewer than 100 orders in this view, so read them with caution.</p>
+    </section>
+  </div>
+
+  <div class="dem-row wide-left">
+    <section class="dem-card" id="categories">
+      <h2>What: which product categories need a closer look</h2>
+      <p class="sub">Late rate against average rating per category; bubble size = orders. Lines mark this view’s averages. Click a bubble to filter.</p>
+      <div class="dem-chart tall" data-draw="cats" data-source="byCat"></div>
+      <div class="dem-legend"><span><i style="background:var(--dem-red)"></i>Later and lower-rated than average</span><span><i style="background:var(--dem-blue)"></i>Earlier and higher-rated</span><span><i style="background:var(--dem-neutral)"></i>Mixed</span></div>
+    </section>
+    <section class="dem-card" id="actions">
+      <h2>Where to investigate next</h2>
+      <p class="sub">Picked from the current view. The data shows association, not cause, so these are leads to check.</p>
+      <div class="dem-actions">
+        <div class="dem-act"><span class="n">1</span><div><h4>Orders running 4+ days late</h4><p><b data-draw="a-plus4" data-source="kpi" data-field="plus4" data-row="0">—</b> orders averaged <b class="dem-bad" data-draw="a-plus4avg" data-source="kpi" data-field="plus4Avg" data-row="0">—</b>. Start tracking messages and escalation on day 1 late, before the cliff.</p></div></div>
+        <div class="dem-act"><span class="n">2</span><div><h4>Highest late rate: <span data-draw="a-state">—</span></h4><p><b class="dem-bad" data-draw="a-state-late" data-source="byState" data-field="late">—</b> of its orders arrived late. Review carrier coverage and how realistic the promised dates are there.</p></div></div>
+        <div class="dem-act"><span class="n">3</span><div><h4>Peak month: <span data-draw="a-month">—</span></h4><p><b class="dem-bad" data-draw="a-month-late" data-source="byMonth" data-field="late">—</b> of orders were late that month. Plan capacity and pad estimates before peak periods.</p></div></div>
+        <div class="dem-act"><span class="n">4</span><div><h4>Category to check: <span data-draw="a-cat">—</span></h4><p>Late on <b class="dem-bad" data-draw="a-cat-late" data-source="byCat" data-field="late">—</b> of orders, rated <b data-draw="a-cat-avg" data-source="byCat" data-field="avg">—</b> on average across <b data-draw="a-cat-n" data-source="byCat" data-field="orders">—</b> orders.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <details class="dem-card" id="table-view">
+    <summary>Table view and definitions</summary>
+    <p class="dem-note" style="margin-top:8px">Late = delivered after the promised delivery date shown at purchase. Rating = the customer’s 1–5★ review (latest review kept when there were several). Category = the first item in the order; the 15 largest are named and the rest grouped as “other”. Brazil benchmark = all 95,824 orders.</p>
+    <div class="dem-table-wrap">
+      <table data-source="byState" data-row-key="state">
+        <thead><tr><th data-field="state">State</th><th data-field="region">Region</th><th data-field="orders">Orders</th><th data-field="late">% late</th><th data-field="lateN">Late orders</th><th data-field="avg">Avg rating</th></tr></thead>
+        <tbody data-draw="state-table"></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script src="calcs.js"></script>
+
+<script src="core.js"></script>
+
+<script src="kpis.js"></script>
+
+<script src="filters.js"></script>
+
+<script src="charts-a.js"></script>
+
+<script src="charts-b.js"></script>

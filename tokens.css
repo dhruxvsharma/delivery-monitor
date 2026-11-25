@@ -1,0 +1,52 @@
+/* Design tokens the dashboard reads. Light theme by default, dark theme follows the OS setting. */
+:root {
+  --color-fg: #141a22;
+  --color-fg-muted: #5b6b82;
+  --color-bg: #f4f6f9;
+  --color-panel: #ffffff;
+  --color-border-line: #e2e6ec;
+  --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-anthropic-serif: "Bricolage Grotesque", Georgia, serif;
+  --cds-font-size-caption: 12px;
+  --cds-font-size-body: 14px;
+  --cds-font-size-heading: 17px;
+  --cds-font-weight-medium: 500;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 14px;
+  --cds-gap-lg: 22px;
+  --cds-pad-sm: 8px;
+  --cds-pad-lg: 20px;
+  --cds-radius: 14px;
+  --cds-text-secondary: #5b6b82;
+  --cds-chart-grid: #e6eaf0;
+  --cds-chart-axis: #b8c1cd;
+  --cds-chart-reference: #7c8899;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #e2e6ec;
+  --cds-shadow-popover: 0 6px 20px rgba(11, 27, 51, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #e8ecf2;
+    --color-fg-muted: #9aa6b8;
+    --color-bg: #0f141b;
+    --color-panel: #171e27;
+    --color-border-line: #263040;
+    --cds-text-secondary: #9aa6b8;
+    --cds-chart-grid: #222b38;
+    --cds-chart-axis: #3a4656;
+    --cds-chart-reference: #7c8899;
+    --cds-surface-popover: #1d2530;
+    --cds-border: #2c3747;
+    --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { max-width: 1480px; margin: 0 auto; padding: 28px 28px 48px; }
+.dash-select {
+  appearance: none; padding: 8px 30px 8px 12px; border-radius: 9px; border: 1px solid var(--color-border-line);
+  background-color: var(--color-panel); color: var(--color-fg); font: inherit; font-size: 14px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
